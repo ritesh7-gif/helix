@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #22C55E;
+  --color-primary-container: #16A34A;
+  --color-surface: #000000;
+  --color-surface-container-lowest: #000000;
+  --color-surface-container-low: #090909;
+  --color-surface-container-high: #111111;
+  --color-surface-container-highest: #1A1A1A;
+  --color-on-surface: #FFFFFF;
+  --color-on-surface-variant: #A1A1AA;
+  --color-outline-variant: #2A2A2A;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+    background: #000000;
+  }
+}
+
+.glass-card {
+  @apply bg-surface-container-high/60 backdrop-blur-xl border border-outline-variant/15;
+}
+
+.neon-glow {
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+}
+
+.neon-glow:hover {
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+}
+
+.pulse-gradient {
+  @apply bg-gradient-to-br from-primary to-primary-container;
+}
+
+.auth-bg {
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
